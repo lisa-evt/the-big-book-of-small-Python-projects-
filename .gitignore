@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Файлы сохранений/логов, которые могут генерировать игры из книги
+*.log
+highscore.txt
+save*.json
+save*.txt
+
+# IDE
+.vscode/
+.idea/
+
+# ОС-специфичный мусор
+.DS_Store
+Thumbs.db
