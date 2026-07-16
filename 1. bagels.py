@@ -1,3 +1,6 @@
+"""Bagels — refactored version.
+Original by Al Sweigart, refactored for readability and performance.
+"""
 from random import sample
 
 NUM_DIGITS = 3
