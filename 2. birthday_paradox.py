@@ -14,7 +14,7 @@ DAYS_IN_YEAR = 365
 
 
 def get_birthdays(number_of_birthdays):
-    """Возвращает список случайных дат дней рождения."""
+    """Returns list of random birthdays"""
     return [
         START_OF_YEAR + datetime.timedelta(random.randint(0, DAYS_IN_YEAR - 1))
         for _ in range(number_of_birthdays)
@@ -22,19 +22,18 @@ def get_birthdays(number_of_birthdays):
 
 
 def get_repeating_birthdays(birthdays):
-    """Возвращает словарь {дата: количество}, только для дат,
-    которые встретились больше одного раза."""
+    """Return dict {data: count} for repeating dates"""
     counts = Counter(birthdays)
     return {date: count for date, count in counts.items() if count > 1}
 
 
 def format_date(date):
-    """Форматирует дату в вид 'Jul 15'."""
+    """Formates data into 'Jul 15'."""
     return f"{calendar.month_abbr[date.month]} {date.day}"
 
 
 def get_valid_group_size(max_size=100):
-    """Запрашивает у пользователя количество дней рождения для генерации."""
+    """Asks and validates user's number of dates to generate"""
     while True:
         response = input(f"How many birthdays shall I generate? (Max {max_size})\n> ")
         if response.isdecimal() and 0 < int(response) <= max_size:
