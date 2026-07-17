@@ -5,7 +5,7 @@ import calendar
 import datetime
 import random
 from collections import Counter
-import time
+from textwrap import dedent
 
 
 NUM_SIMULATIONS = 100_000
@@ -41,20 +41,22 @@ def get_valid_group_size(max_size=100):
 
 
 def print_intro():
-    print('''Birthday Paradox, by Al Sweigart al@inventwithpython.com
+    print(dedent("""\
+        Birthday Paradox, by Al Sweigart al@inventwithpython.com
 
-The birthday paradox shows us that in a group of N people, the odds
-that two of them have matching birthdays is surprisingly large.
-This program does a Monte Carlo simulation (that is, repeated random
-simulations) to explore this concept.
-(It's not actually a paradox, it's just a surprising result.)
-''')
+        The birthday paradox shows us that in a group of N people, the odds
+        that two of them have matching birthdays is surprisingly large.
+        This program does a Monte Carlo simulation (that is, repeated random
+        simulations) to explore this concept.
+        (It's not actually a paradox, it's just a surprising result."""))
 
 
 def print_birthdays(birthdays):
-    print('Here are', len(birthdays), 'birthdays:')
-    print(', '.join(format_date(date) for date in birthdays))
-    print()
+    dates_str = ', '.join(format_date(date) for date in birthdays)
+    print(dedent(f"""\
+        Here are {len(birthdays)} birthdays:
+        {dates_str}
+        """))
 
 
 def print_repeats(repeats):
@@ -81,7 +83,6 @@ def run_simulations(group_size, num_simulations=NUM_SIMULATIONS):
 
 
 def main():
-    start = time.time()
 
     print_intro()
     group_size = get_valid_group_size()
@@ -93,22 +94,22 @@ def main():
     repeats = get_repeating_birthdays(birthdays)
     print_repeats(repeats)
 
-    print('Generating', group_size, 'random birthdays', f'{NUM_SIMULATIONS:,}', 'times...')
-    input('Press Enter to begin...')
+    input(dedent(f"""\
+        Generating {group_size} random birthdays {NUM_SIMULATIONS:,} times...
+        Press Enter to begin..."""))
 
     sim_match_count = run_simulations(group_size)
     print(f'{NUM_SIMULATIONS:,} simulations run.')
 
     probability = round(sim_match_count / NUM_SIMULATIONS * 100, 2)
-    print(f'Out of {NUM_SIMULATIONS:,} simulations of {group_size} people, there was a')
-    print(f'matching birthday in that group {sim_match_count} times. This means')
-    print(f'that {group_size} people have a {probability}% chance of')
-    print('having a matching birthday in their group.')
-    print("That's probably more than you would think!")
 
-    end = time.time()
-    print(f'Время выполнения: {end - start:.4f} секунд')
 
+    print(dedent(f"""\
+        Out of {NUM_SIMULATIONS:,} simulations of {group_size} people, a
+        matching birthday in that group was {sim_match_count} times. This means
+        that {group_size} people have a {probability}% chance of
+        having a matching birthday in their group.
+        That's probably more than you would think!"""))
 
 
 if __name__ == '__main__':
